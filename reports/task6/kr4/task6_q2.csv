@@ -1,0 +1,17 @@
+continent,admission_type,admission_count
+Asia,Elective,250
+Asia,Emergency,220
+Asia,Outpatient,270
+Asia,Urgent,240
+Europe,Elective,248
+Europe,Emergency,259
+Europe,Outpatient,274
+Europe,Urgent,259
+North America,Elective,264
+North America,Emergency,223
+North America,Outpatient,232
+North America,Urgent,231
+Oceania,Elective,243
+Oceania,Emergency,236
+Oceania,Outpatient,274
+Oceania,Urgent,277
