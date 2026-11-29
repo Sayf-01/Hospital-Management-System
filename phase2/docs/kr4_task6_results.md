@@ -1,7 +1,7 @@
 # KR-4: Task 6 queries 1–3
 
-**Contributor:** Krish Patel  
-**Database:** hospital_phase2, shared Neon database  
+**Contributor:** Krish Patel
+**Database:** hospital_phase2, shared Neon database
 **Execution date:** November 29, 2026
 
 All three queries were executed through the Python runner and independently in
@@ -28,8 +28,8 @@ in two source rows, so their distinct-patient counts cannot be added to obtain
 the global distinct total. Patient and admission counts are aggregated separately
 to avoid multiplying rows through a direct join.
 
-SQL: sql/task6_query1.sql  
-CSV: reports/task6/kr4/task6_q1.csv  
+SQL: sql/task6_query1.sql
+CSV: reports/task6/kr4/task6_q1.csv
 Screenshot: reports/task6/kr4/task6_q1.png
 
 ## Query 2: Standardized admission types across continents
@@ -51,8 +51,8 @@ determined from the admission's source, because a merged patient can have
 admissions in different hospitals. Types with no recorded admissions, such as
 Newborn in this dataset, do not appear in the query output.
 
-SQL: sql/task6_query2.sql  
-CSV: reports/task6/kr4/task6_q2.csv  
+SQL: sql/task6_query2.sql
+CSV: reports/task6/kr4/task6_q2.csv
 Screenshot: reports/task6/kr4/task6_q2.png
 
 ## Query 3: Most frequent primary ICD-9 diagnosis by continent
@@ -73,8 +73,8 @@ admissions. An admission without a valid Primary diagnosis contributes no
 assignment, so this result does not establish complete primary-diagnosis
 coverage. Continent is derived from the admission's source.
 
-SQL: sql/task6_query3.sql  
-CSV: reports/task6/kr4/task6_q3.csv  
+SQL: sql/task6_query3.sql
+CSV: reports/task6/kr4/task6_q3.csv
 Screenshot: reports/task6/kr4/task6_q3.png
 
 ## Supporting files and validation scope
