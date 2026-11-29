@@ -1,0 +1,271 @@
+first_name,last_name,admission_id,procedure_type,radiology_examination_type,common_date
+GivenA0001,PatientA0001,1,Coronary artery bypass grafting,Chest X-Ray,2026-01-06
+GivenA0001,PatientA0001,2,Laparoscopic appendectomy,MRI Brain,2026-01-26
+GivenA0001,PatientA0001,3,Internal fixation of femoral neck fracture,Chest X-Ray,2026-02-15
+GivenA0001,PatientA0001,4,Coronary artery bypass grafting,CT Chest,2026-03-07
+GivenA0002,PatientA0002,5,Laparoscopic appendectomy,MRI Brain,2026-01-07
+GivenA0002,PatientA0002,6,Internal fixation of femoral neck fracture,Chest X-Ray,2026-01-27
+GivenA0003,PatientA0003,7,Coronary artery bypass grafting,CT Chest,2026-01-08
+GivenA0003,PatientA0003,8,Laparoscopic appendectomy,MRI Brain,2026-01-28
+GivenA0004,PatientA0004,9,Internal fixation of femoral neck fracture,Chest X-Ray,2026-01-09
+GivenA0004,PatientA0004,10,Coronary artery bypass grafting,CT Chest,2026-01-29
+GivenA0005,PatientA0005,11,Laparoscopic appendectomy,MRI Brain,2026-01-10
+GivenA0005,PatientA0005,12,Internal fixation of femoral neck fracture,Chest X-Ray,2026-01-30
+GivenA0006,PatientA0006,13,Coronary artery bypass grafting,CT Chest,2026-01-11
+GivenA0007,PatientA0007,14,Laparoscopic appendectomy,MRI Brain,2026-01-12
+GivenA0008,PatientA0008,15,Internal fixation of femoral neck fracture,Chest X-Ray,2026-01-13
+GivenA0008,PatientA0008,16,Coronary artery bypass grafting,CT Chest,2026-02-02
+GivenA0009,PatientA0009,17,Laparoscopic appendectomy,MRI Brain,2026-01-14
+GivenA0010,PatientA0010,18,Internal fixation of femoral neck fracture,Chest X-Ray,2026-01-15
+GivenA0010,PatientA0010,19,Coronary artery bypass grafting,CT Chest,2026-02-04
+GivenA0011,PatientA0011,20,Laparoscopic appendectomy,MRI Brain,2026-01-16
+GivenA0012,PatientA0012,22,Internal fixation of femoral neck fracture,Chest X-Ray,2026-01-17
+GivenA0013,PatientA0013,23,Coronary artery bypass grafting,CT Chest,2026-01-18
+GivenA0014,PatientA0014,25,Laparoscopic appendectomy,MRI Brain,2026-01-19
+GivenA0014,PatientA0014,26,Internal fixation of femoral neck fracture,Chest X-Ray,2026-02-08
+GivenA0015,PatientA0015,27,Coronary artery bypass grafting,CT Chest,2026-01-20
+GivenA0016,PatientA0016,29,Laparoscopic appendectomy,MRI Brain,2026-01-21
+GivenA0016,PatientA0016,30,Internal fixation of femoral neck fracture,Chest X-Ray,2026-02-10
+GivenA0017,PatientA0017,31,Coronary artery bypass grafting,CT Chest,2026-01-22
+GivenA0018,PatientA0018,32,Laparoscopic appendectomy,MRI Brain,2026-01-23
+GivenA0019,PatientA0019,33,Internal fixation of femoral neck fracture,Chest X-Ray,2026-01-24
+GivenA0019,PatientA0019,34,Coronary artery bypass grafting,CT Chest,2026-02-13
+GivenA0020,PatientA0020,35,Laparoscopic appendectomy,MRI Brain,2026-01-25
+GivenA0020,PatientA0020,36,Internal fixation of femoral neck fracture,Chest X-Ray,2026-02-14
+GivenA0021,PatientA0021,37,Coronary artery bypass grafting,CT Chest,2026-01-26
+GivenA0021,PatientA0021,38,Laparoscopic appendectomy,MRI Brain,2026-02-15
+GivenA0022,PatientA0022,39,Internal fixation of femoral neck fracture,Chest X-Ray,2026-01-27
+GivenA0022,PatientA0022,40,Coronary artery bypass grafting,CT Chest,2026-02-16
+GivenA0023,PatientA0023,41,Laparoscopic appendectomy,MRI Brain,2026-01-28
+GivenA0023,PatientA0023,42,Internal fixation of femoral neck fracture,Chest X-Ray,2026-02-17
+GivenA0024,PatientA0024,43,Coronary artery bypass grafting,CT Chest,2026-01-29
+GivenA0024,PatientA0024,44,Laparoscopic appendectomy,MRI Brain,2026-02-18
+GivenA0025,PatientA0025,45,Internal fixation of femoral neck fracture,Chest X-Ray,2026-01-30
+GivenA0026,PatientA0026,46,Coronary artery bypass grafting,CT Chest,2026-01-31
+GivenA0026,PatientA0026,47,Laparoscopic appendectomy,MRI Brain,2026-02-20
+GivenA0028,PatientA0028,49,Internal fixation of femoral neck fracture,Chest X-Ray,2026-02-02
+GivenA0028,PatientA0028,50,Coronary artery bypass grafting,CT Chest,2026-02-22
+GivenA0029,PatientA0029,51,Laparoscopic appendectomy,MRI Brain,2026-02-03
+GivenA0029,PatientA0029,52,Internal fixation of femoral neck fracture,Chest X-Ray,2026-02-23
+GivenA0030,PatientA0030,53,Coronary artery bypass grafting,CT Chest,2026-02-04
+GivenA0030,PatientA0030,54,Laparoscopic appendectomy,MRI Brain,2026-02-24
+GivenA0031,PatientA0031,55,Internal fixation of femoral neck fracture,Chest X-Ray,2026-02-05
+GivenA0031,PatientA0031,56,Coronary artery bypass grafting,CT Chest,2026-02-25
+GivenA0032,PatientA0032,57,Laparoscopic appendectomy,MRI Brain,2026-02-06
+GivenA0032,PatientA0032,58,Internal fixation of femoral neck fracture,Chest X-Ray,2026-02-26
+GivenA0033,PatientA0033,59,Coronary artery bypass grafting,CT Chest,2026-02-07
+GivenA0033,PatientA0033,60,Laparoscopic appendectomy,MRI Brain,2026-02-27
+GivenA0034,PatientA0034,61,Internal fixation of femoral neck fracture,Chest X-Ray,2026-02-08
+GivenA0035,PatientA0035,62,Coronary artery bypass grafting,CT Chest,2026-02-09
+GivenA0035,PatientA0035,63,Laparoscopic appendectomy,MRI Brain,2026-03-01
+GivenA0036,PatientA0036,64,Internal fixation of femoral neck fracture,Chest X-Ray,2026-02-10
+GivenA0036,PatientA0036,65,Coronary artery bypass grafting,CT Chest,2026-03-02
+GivenA0037,PatientA0037,66,Laparoscopic appendectomy,MRI Brain,2026-02-11
+GivenA0037,PatientA0037,67,Internal fixation of femoral neck fracture,Chest X-Ray,2026-03-03
+GivenA0038,PatientA0038,68,Coronary artery bypass grafting,CT Chest,2026-02-12
+GivenA0038,PatientA0038,69,Laparoscopic appendectomy,MRI Brain,2026-03-04
+GivenA0039,PatientA0039,70,Internal fixation of femoral neck fracture,Chest X-Ray,2026-02-13
+GivenA0039,PatientA0039,71,Coronary artery bypass grafting,CT Chest,2026-03-05
+GivenA0040,PatientA0040,72,Laparoscopic appendectomy,MRI Brain,2026-02-14
+GivenA0040,PatientA0040,73,Internal fixation of femoral neck fracture,Chest X-Ray,2026-03-06
+GivenA0041,PatientA0041,74,Coronary artery bypass grafting,CT Chest,2026-02-15
+GivenA0041,PatientA0041,75,Laparoscopic appendectomy,MRI Brain,2026-03-07
+GivenA0042,PatientA0042,76,Internal fixation of femoral neck fracture,Chest X-Ray,2026-02-16
+GivenA0042,PatientA0042,77,Coronary artery bypass grafting,CT Chest,2026-03-08
+GivenA0043,PatientA0043,78,Laparoscopic appendectomy,MRI Brain,2026-02-17
+GivenA0044,PatientA0044,80,Internal fixation of femoral neck fracture,Chest X-Ray,2026-02-18
+GivenA0045,PatientA0045,81,Coronary artery bypass grafting,CT Chest,2026-02-19
+GivenA0046,PatientA0046,82,Laparoscopic appendectomy,MRI Brain,2026-02-20
+GivenA0046,PatientA0046,83,Internal fixation of femoral neck fracture,Chest X-Ray,2026-03-12
+GivenA0047,PatientA0047,84,Coronary artery bypass grafting,CT Chest,2026-02-21
+GivenA0047,PatientA0047,85,Laparoscopic appendectomy,MRI Brain,2026-03-13
+GivenA0048,PatientA0048,86,Internal fixation of femoral neck fracture,Chest X-Ray,2026-02-22
+GivenA0048,PatientA0048,87,Coronary artery bypass grafting,CT Chest,2026-03-14
+GivenA0049,PatientA0049,88,Laparoscopic appendectomy,MRI Brain,2026-02-23
+GivenA0049,PatientA0049,89,Internal fixation of femoral neck fracture,Chest X-Ray,2026-03-15
+GivenA0050,PatientA0050,90,Coronary artery bypass grafting,CT Chest,2026-02-24
+GivenB0001,PatientB0001,951,Coronary artery bypass grafting,Chest X-Ray,2026-06-15
+GivenB0001,PatientB0001,952,Laparoscopic appendectomy,MRI Brain,2026-07-05
+GivenB0001,PatientB0001,953,Internal fixation of femoral neck fracture,Chest X-Ray,2026-07-25
+GivenB0001,PatientB0001,954,Coronary artery bypass grafting,CT Chest,2026-08-14
+GivenB0002,PatientB0002,955,Laparoscopic appendectomy,MRI Brain,2026-06-16
+GivenB0002,PatientB0002,956,Internal fixation of femoral neck fracture,Chest X-Ray,2026-07-06
+GivenA0264,PatientA0264,957,Coronary artery bypass grafting,CT Chest,2026-06-17
+GivenB0004,PatientB0004,958,Laparoscopic appendectomy,MRI Brain,2026-06-18
+GivenB0004,PatientB0004,959,Internal fixation of femoral neck fracture,Chest X-Ray,2026-07-08
+GivenB0005,PatientB0005,960,Coronary artery bypass grafting,CT Chest,2026-06-19
+GivenB0005,PatientB0005,961,Laparoscopic appendectomy,MRI Brain,2026-07-09
+GivenB0006,PatientB0006,962,Internal fixation of femoral neck fracture,Chest X-Ray,2026-06-20
+GivenB0006,PatientB0006,963,Coronary artery bypass grafting,CT Chest,2026-07-10
+GivenB0007,PatientB0007,964,Laparoscopic appendectomy,MRI Brain,2026-06-21
+GivenB0008,PatientB0008,966,Internal fixation of femoral neck fracture,Chest X-Ray,2026-06-22
+GivenA0497,PatientA0497,967,Coronary artery bypass grafting,CT Chest,2026-06-23
+GivenA0497,PatientA0497,968,Laparoscopic appendectomy,MRI Brain,2026-07-13
+GivenB0010,PatientB0010,969,Internal fixation of femoral neck fracture,Chest X-Ray,2026-06-24
+GivenB0011,PatientB0011,970,Coronary artery bypass grafting,CT Chest,2026-06-25
+GivenB0012,PatientB0012,971,Laparoscopic appendectomy,MRI Brain,2026-06-26
+GivenB0013,PatientB0013,972,Internal fixation of femoral neck fracture,Chest X-Ray,2026-06-27
+GivenB0013,PatientB0013,973,Coronary artery bypass grafting,CT Chest,2026-07-17
+GivenB0014,PatientB0014,974,Laparoscopic appendectomy,MRI Brain,2026-06-28
+GivenB0015,PatientB0015,976,Internal fixation of femoral neck fracture,Chest X-Ray,2026-06-29
+GivenB0016,PatientB0016,977,Coronary artery bypass grafting,CT Chest,2026-06-30
+GivenB0016,PatientB0016,978,Laparoscopic appendectomy,MRI Brain,2026-07-20
+GivenB0017,PatientB0017,979,Internal fixation of femoral neck fracture,Chest X-Ray,2026-07-01
+GivenB0018,PatientB0018,980,Coronary artery bypass grafting,CT Chest,2026-07-02
+GivenB0018,PatientB0018,981,Laparoscopic appendectomy,MRI Brain,2026-07-22
+GivenA0524,PatientA0524,982,Internal fixation of femoral neck fracture,Chest X-Ray,2026-07-03
+GivenB0020,PatientB0020,983,Coronary artery bypass grafting,CT Chest,2026-07-04
+GivenB0021,PatientB0021,984,Laparoscopic appendectomy,MRI Brain,2026-07-05
+GivenB0021,PatientB0021,985,Internal fixation of femoral neck fracture,Chest X-Ray,2026-07-25
+GivenB0022,PatientB0022,986,Coronary artery bypass grafting,CT Chest,2026-07-06
+GivenB0022,PatientB0022,987,Laparoscopic appendectomy,MRI Brain,2026-07-26
+GivenA0349,PatientA0349,988,Internal fixation of femoral neck fracture,Chest X-Ray,2026-07-07
+GivenA0349,PatientA0349,989,Coronary artery bypass grafting,CT Chest,2026-07-27
+GivenB0024,PatientB0024,990,Laparoscopic appendectomy,MRI Brain,2026-07-08
+GivenB0024,PatientB0024,991,Internal fixation of femoral neck fracture,Chest X-Ray,2026-07-28
+GivenB0025,PatientB0025,992,Coronary artery bypass grafting,CT Chest,2026-07-09
+GivenB0026,PatientB0026,993,Laparoscopic appendectomy,MRI Brain,2026-07-10
+GivenB0026,PatientB0026,994,Internal fixation of femoral neck fracture,Chest X-Ray,2026-07-30
+GivenB0027,PatientB0027,995,Coronary artery bypass grafting,CT Chest,2026-07-11
+GivenB0028,PatientB0028,997,Laparoscopic appendectomy,MRI Brain,2026-07-12
+GivenB0029,PatientB0029,998,Internal fixation of femoral neck fracture,Chest X-Ray,2026-07-13
+GivenB0030,PatientB0030,999,Coronary artery bypass grafting,CT Chest,2026-07-14
+GivenB0030,PatientB0030,1000,Laparoscopic appendectomy,MRI Brain,2026-08-03
+GivenA0042,PatientA0042,1001,Internal fixation of femoral neck fracture,Chest X-Ray,2026-07-15
+GivenA0042,PatientA0042,1002,Coronary artery bypass grafting,CT Chest,2026-08-04
+GivenB0032,PatientB0032,1003,Laparoscopic appendectomy,MRI Brain,2026-07-16
+GivenB0032,PatientB0032,1004,Internal fixation of femoral neck fracture,Chest X-Ray,2026-08-05
+GivenB0033,PatientB0033,1005,Coronary artery bypass grafting,CT Chest,2026-07-17
+GivenB0033,PatientB0033,1006,Laparoscopic appendectomy,MRI Brain,2026-08-06
+GivenB0035,PatientB0035,1008,Internal fixation of femoral neck fracture,Chest X-Ray,2026-07-19
+GivenB0036,PatientB0036,1009,Coronary artery bypass grafting,CT Chest,2026-07-20
+GivenB0036,PatientB0036,1010,Laparoscopic appendectomy,MRI Brain,2026-08-09
+GivenB0037,PatientB0037,1011,Internal fixation of femoral neck fracture,Chest X-Ray,2026-07-21
+GivenB0037,PatientB0037,1012,Coronary artery bypass grafting,CT Chest,2026-08-10
+GivenB0038,PatientB0038,1013,Laparoscopic appendectomy,MRI Brain,2026-07-22
+GivenB0038,PatientB0038,1014,Internal fixation of femoral neck fracture,Chest X-Ray,2026-08-11
+GivenB0039,PatientB0039,1015,Coronary artery bypass grafting,CT Chest,2026-07-23
+GivenB0039,PatientB0039,1016,Laparoscopic appendectomy,MRI Brain,2026-08-12
+GivenB0040,PatientB0040,1017,Internal fixation of femoral neck fracture,Chest X-Ray,2026-07-24
+GivenB0040,PatientB0040,1018,Coronary artery bypass grafting,CT Chest,2026-08-13
+GivenB0041,PatientB0041,1019,Laparoscopic appendectomy,MRI Brain,2026-07-25
+GivenB0041,PatientB0041,1020,Internal fixation of femoral neck fracture,Chest X-Ray,2026-08-14
+GivenB0042,PatientB0042,1021,Coronary artery bypass grafting,CT Chest,2026-07-26
+GivenB0042,PatientB0042,1022,Laparoscopic appendectomy,MRI Brain,2026-08-15
+GivenB0043,PatientB0043,1023,Internal fixation of femoral neck fracture,Chest X-Ray,2026-07-27
+GivenB0044,PatientB0044,1024,Coronary artery bypass grafting,CT Chest,2026-07-28
+GivenB0045,PatientB0045,1025,Laparoscopic appendectomy,MRI Brain,2026-07-29
+GivenB0045,PatientB0045,1026,Internal fixation of femoral neck fracture,Chest X-Ray,2026-08-18
+GivenB0046,PatientB0046,1027,Coronary artery bypass grafting,CT Chest,2026-07-30
+GivenB0046,PatientB0046,1028,Laparoscopic appendectomy,MRI Brain,2026-08-19
+GivenB0047,PatientB0047,1029,Internal fixation of femoral neck fracture,Chest X-Ray,2026-07-31
+GivenB0048,PatientB0048,1030,Coronary artery bypass grafting,CT Chest,2026-08-01
+GivenB0048,PatientB0048,1031,Laparoscopic appendectomy,MRI Brain,2026-08-21
+GivenB0049,PatientB0049,1032,Internal fixation of femoral neck fracture,Chest X-Ray,2026-08-02
+GivenB0049,PatientB0049,1033,Coronary artery bypass grafting,CT Chest,2026-08-22
+GivenB0050,PatientB0050,1034,Laparoscopic appendectomy,MRI Brain,2026-08-03
+GivenB0050,PatientB0050,1035,Internal fixation of femoral neck fracture,Chest X-Ray,2026-08-23
+GivenB0051,PatientB0051,1036,Coronary artery bypass grafting,CT Chest,2026-08-04
+GivenB0051,PatientB0051,1037,Laparoscopic appendectomy,MRI Brain,2026-08-24
+GivenB0052,PatientB0052,1038,Internal fixation of femoral neck fracture,Chest X-Ray,2026-08-05
+GivenB0052,PatientB0052,1039,Coronary artery bypass grafting,CT Chest,2026-08-25
+GivenB0054,PatientB0054,1041,Laparoscopic appendectomy,MRI Brain,2026-08-07
+GivenB0054,PatientB0054,1042,Internal fixation of femoral neck fracture,Chest X-Ray,2026-08-27
+GivenB0055,PatientB0055,1043,Coronary artery bypass grafting,CT Chest,2026-08-08
+GivenB0055,PatientB0055,1044,Laparoscopic appendectomy,MRI Brain,2026-08-28
+GivenB0056,PatientB0056,1045,Internal fixation of femoral neck fracture,Chest X-Ray,2026-08-09
+GivenB0056,PatientB0056,1046,Coronary artery bypass grafting,CT Chest,2026-08-29
+GivenB0058,PatientB0058,1048,Laparoscopic appendectomy,MRI Brain,2026-08-11
+GivenB0059,PatientB0059,1049,Internal fixation of femoral neck fracture,Chest X-Ray,2026-08-12
+GivenD0001,PatientD0001,2971,Coronary artery bypass grafting,Chest X-Ray,2026-06-14
+GivenD0001,PatientD0001,2972,Laparoscopic appendectomy,MRI Brain,2026-07-04
+GivenD0001,PatientD0001,2973,Internal fixation of femoral neck fracture,Chest X-Ray,2026-07-24
+GivenD0001,PatientD0001,2974,Coronary artery bypass grafting,CT Chest,2026-08-13
+GivenD0002,PatientD0002,2975,Laparoscopic appendectomy,MRI Brain,2026-06-15
+GivenD0003,PatientD0003,2976,Internal fixation of femoral neck fracture,Chest X-Ray,2026-06-16
+GivenD0003,PatientD0003,2977,Coronary artery bypass grafting,CT Chest,2026-07-06
+GivenD0004,PatientD0004,2978,Laparoscopic appendectomy,MRI Brain,2026-06-17
+GivenD0004,PatientD0004,2979,Internal fixation of femoral neck fracture,Chest X-Ray,2026-07-07
+GivenC0023,PatientC0023,2980,Coronary artery bypass grafting,CT Chest,2026-06-18
+GivenD0006,PatientD0006,2981,Laparoscopic appendectomy,MRI Brain,2026-06-19
+GivenD0006,PatientD0006,2982,Internal fixation of femoral neck fracture,Chest X-Ray,2026-07-09
+GivenD0007,PatientD0007,2983,Coronary artery bypass grafting,CT Chest,2026-06-20
+GivenD0007,PatientD0007,2984,Laparoscopic appendectomy,MRI Brain,2026-07-10
+GivenD0008,PatientD0008,2985,Internal fixation of femoral neck fracture,Chest X-Ray,2026-06-21
+GivenD0009,PatientD0009,2987,Coronary artery bypass grafting,CT Chest,2026-06-22
+GivenD0009,PatientD0009,2988,Laparoscopic appendectomy,MRI Brain,2026-07-12
+GivenD0010,PatientD0010,2989,Internal fixation of femoral neck fracture,Chest X-Ray,2026-06-23
+GivenD0010,PatientD0010,2990,Coronary artery bypass grafting,CT Chest,2026-07-13
+GivenD0011,PatientD0011,2991,Laparoscopic appendectomy,MRI Brain,2026-06-24
+GivenD0011,PatientD0011,2992,Internal fixation of femoral neck fracture,Chest X-Ray,2026-07-14
+GivenD0012,PatientD0012,2993,Coronary artery bypass grafting,CT Chest,2026-06-25
+GivenD0013,PatientD0013,2994,Laparoscopic appendectomy,MRI Brain,2026-06-26
+GivenD0013,PatientD0013,2995,Internal fixation of femoral neck fracture,Chest X-Ray,2026-07-16
+GivenD0014,PatientD0014,2996,Coronary artery bypass grafting,CT Chest,2026-06-27
+GivenD0014,PatientD0014,2997,Laparoscopic appendectomy,MRI Brain,2026-07-17
+GivenD0015,PatientD0015,2998,Internal fixation of femoral neck fracture,Chest X-Ray,2026-06-28
+GivenD0015,PatientD0015,2999,Coronary artery bypass grafting,CT Chest,2026-07-18
+GivenD0016,PatientD0016,3000,Laparoscopic appendectomy,MRI Brain,2026-06-29
+GivenD0016,PatientD0016,3001,Internal fixation of femoral neck fracture,Chest X-Ray,2026-07-19
+GivenD0017,PatientD0017,3002,Coronary artery bypass grafting,CT Chest,2026-06-30
+GivenD0017,PatientD0017,3003,Laparoscopic appendectomy,MRI Brain,2026-07-20
+GivenD0018,PatientD0018,3004,Internal fixation of femoral neck fracture,Chest X-Ray,2026-07-01
+GivenD0018,PatientD0018,3005,Coronary artery bypass grafting,CT Chest,2026-07-21
+GivenD0019,PatientD0019,3006,Laparoscopic appendectomy,MRI Brain,2026-07-02
+GivenD0019,PatientD0019,3007,Internal fixation of femoral neck fracture,Chest X-Ray,2026-07-22
+GivenD0020,PatientD0020,3008,Coronary artery bypass grafting,CT Chest,2026-07-03
+GivenD0020,PatientD0020,3009,Laparoscopic appendectomy,MRI Brain,2026-07-23
+GivenD0021,PatientD0021,3010,Internal fixation of femoral neck fracture,Chest X-Ray,2026-07-04
+GivenD0021,PatientD0021,3011,Coronary artery bypass grafting,CT Chest,2026-07-24
+GivenD0022,PatientD0022,3012,Laparoscopic appendectomy,MRI Brain,2026-07-05
+GivenD0022,PatientD0022,3013,Internal fixation of femoral neck fracture,Chest X-Ray,2026-07-25
+GivenD0023,PatientD0023,3014,Coronary artery bypass grafting,CT Chest,2026-07-06
+GivenD0023,PatientD0023,3015,Laparoscopic appendectomy,MRI Brain,2026-07-26
+GivenD0024,PatientD0024,3016,Internal fixation of femoral neck fracture,Chest X-Ray,2026-07-07
+GivenD0024,PatientD0024,3017,Coronary artery bypass grafting,CT Chest,2026-07-27
+GivenD0025,PatientD0025,3018,Laparoscopic appendectomy,MRI Brain,2026-07-08
+GivenD0026,PatientD0026,3019,Internal fixation of femoral neck fracture,Chest X-Ray,2026-07-09
+GivenD0026,PatientD0026,3020,Coronary artery bypass grafting,CT Chest,2026-07-29
+GivenD0027,PatientD0027,3021,Laparoscopic appendectomy,MRI Brain,2026-07-10
+GivenD0027,PatientD0027,3022,Internal fixation of femoral neck fracture,Chest X-Ray,2026-07-30
+GivenD0028,PatientD0028,3023,Coronary artery bypass grafting,CT Chest,2026-07-11
+GivenD0028,PatientD0028,3024,Laparoscopic appendectomy,MRI Brain,2026-07-31
+GivenD0029,PatientD0029,3025,Internal fixation of femoral neck fracture,Chest X-Ray,2026-07-12
+GivenD0029,PatientD0029,3026,Coronary artery bypass grafting,CT Chest,2026-08-01
+GivenD0030,PatientD0030,3027,Laparoscopic appendectomy,MRI Brain,2026-07-13
+GivenD0031,PatientD0031,3028,Internal fixation of femoral neck fracture,Chest X-Ray,2026-07-14
+GivenD0031,PatientD0031,3029,Coronary artery bypass grafting,CT Chest,2026-08-03
+GivenD0032,PatientD0032,3030,Laparoscopic appendectomy,MRI Brain,2026-07-15
+GivenD0033,PatientD0033,3031,Internal fixation of femoral neck fracture,Chest X-Ray,2026-07-16
+GivenD0034,PatientD0034,3032,Coronary artery bypass grafting,CT Chest,2026-07-17
+GivenD0034,PatientD0034,3033,Laparoscopic appendectomy,MRI Brain,2026-08-06
+GivenD0035,PatientD0035,3034,Internal fixation of femoral neck fracture,Chest X-Ray,2026-07-18
+GivenD0035,PatientD0035,3035,Coronary artery bypass grafting,CT Chest,2026-08-07
+GivenD0036,PatientD0036,3036,Laparoscopic appendectomy,MRI Brain,2026-07-19
+GivenD0036,PatientD0036,3037,Internal fixation of femoral neck fracture,Chest X-Ray,2026-08-08
+GivenD0037,PatientD0037,3038,Coronary artery bypass grafting,CT Chest,2026-07-20
+GivenD0037,PatientD0037,3039,Laparoscopic appendectomy,MRI Brain,2026-08-09
+GivenD0038,PatientD0038,3040,Internal fixation of femoral neck fracture,Chest X-Ray,2026-07-21
+GivenD0039,PatientD0039,3042,Coronary artery bypass grafting,CT Chest,2026-07-22
+GivenD0040,PatientD0040,3043,Laparoscopic appendectomy,MRI Brain,2026-07-23
+GivenD0040,PatientD0040,3044,Internal fixation of femoral neck fracture,Chest X-Ray,2026-08-12
+GivenD0041,PatientD0041,3045,Coronary artery bypass grafting,CT Chest,2026-07-24
+GivenD0041,PatientD0041,3046,Laparoscopic appendectomy,MRI Brain,2026-08-13
+GivenD0042,PatientD0042,3047,Internal fixation of femoral neck fracture,Chest X-Ray,2026-07-25
+GivenD0042,PatientD0042,3048,Coronary artery bypass grafting,CT Chest,2026-08-14
+GivenD0044,PatientD0044,3050,Laparoscopic appendectomy,MRI Brain,2026-07-27
+GivenD0044,PatientD0044,3051,Internal fixation of femoral neck fracture,Chest X-Ray,2026-08-16
+GivenD0045,PatientD0045,3052,Coronary artery bypass grafting,CT Chest,2026-07-28
+GivenD0046,PatientD0046,3053,Laparoscopic appendectomy,MRI Brain,2026-07-29
+GivenD0046,PatientD0046,3054,Internal fixation of femoral neck fracture,Chest X-Ray,2026-08-18
+GivenD0047,PatientD0047,3055,Coronary artery bypass grafting,CT Chest,2026-07-30
+GivenD0048,PatientD0048,3056,Laparoscopic appendectomy,MRI Brain,2026-07-31
+GivenD0048,PatientD0048,3057,Internal fixation of femoral neck fracture,Chest X-Ray,2026-08-20
+GivenD0049,PatientD0049,3058,Coronary artery bypass grafting,CT Chest,2026-08-01
+GivenD0050,PatientD0050,3059,Laparoscopic appendectomy,MRI Brain,2026-08-02
+GivenD0051,PatientD0051,3060,Internal fixation of femoral neck fracture,Chest X-Ray,2026-08-03
+GivenD0052,PatientD0052,3061,Coronary artery bypass grafting,CT Chest,2026-08-04
+GivenD0052,PatientD0052,3062,Laparoscopic appendectomy,MRI Brain,2026-08-24
+GivenD0053,PatientD0053,3063,Internal fixation of femoral neck fracture,Chest X-Ray,2026-08-05
+GivenD0053,PatientD0053,3064,Coronary artery bypass grafting,CT Chest,2026-08-25
+GivenD0054,PatientD0054,3065,Laparoscopic appendectomy,MRI Brain,2026-08-06
