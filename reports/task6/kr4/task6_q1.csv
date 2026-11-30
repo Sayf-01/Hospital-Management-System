@@ -1,0 +1,6 @@
+source_code,continent,source_patient_records,distinct_integrated_patients,source_admission_records,distinct_integrated_admissions
+A,North America,570,570,950,950
+B,Europe,624,624,1040,1040
+C,Asia,588,588,980,980
+D,Oceania,618,618,1030,1030
+ALL,All continents,2400,2375,4000,4000
