@@ -205,3 +205,88 @@ JOIN icd9_dictionary icd
 WHERE a.admission_status = 'Deceased'
   AND d.diagnosis_type = 'Primary';
 
+
+
+-- =====================================================================
+-- Q01 (rerun by Lamees, LA-4): runs unchanged on the Phase 2 schema.
+-- =====================================================================
+-- Query 01
+-- List the names and admission dates of all patients who were classified as high-priority emergency patients during triage.
+--
+-- Keeps admissions whose ID appears in triage_assessments
+-- with priority 'High-Priority Emergency'.
+SELECT p.first_name, p.last_name, a.admission_datetime
+FROM patients p
+JOIN admissions a ON p.patient_id = a.patient_id
+WHERE a.admission_id IN (SELECT admission_id
+                         FROM triage_assessments
+                         WHERE priority_level = 'High-Priority Emergency');
+
+
+-- =====================================================================
+-- Q03 (rerun by Lamees, LA-4): runs unchanged on the Phase 2 schema.
+-- =====================================================================
+-- Query 03
+-- Retrieve the names, admission dates, and discharge dates of patients who were discharged without undergoing any surgical procedure during the admission.
+--
+-- keeps discharged admissions whose ID does not appear in surgical_procedures
+SELECT p.first_name, p.last_name, a.admission_datetime, a.discharge_datetime
+FROM patients p
+JOIN admissions a ON p.patient_id = a.patient_id
+WHERE a.admission_id NOT IN (SELECT admission_id
+                         FROM surgical_procedures
+                         )
+                         AND a.admission_status='Discharged';
+
+
+-- =====================================================================
+-- Q04 (rerun by Lamees, LA-4): runs unchanged on the Phase 2 schema.
+-- =====================================================================
+-- Query 04
+-- List all patients who had both a radiology examination and a surgical procedure during the same admission.
+--
+-- Lists patients with an admission that had both a surgery
+-- and a radiology exam.
+-- Radiology is linked to the admission via exam -> order -> admission.
+SELECT patient_id, first_name, last_name
+FROM patients
+WHERE patient_id IN (
+    SELECT patient_id
+    FROM admissions
+    WHERE admission_id IN (SELECT admission_id
+                           FROM surgical_procedures)
+      AND admission_id IN (
+          SELECT admission_id
+          FROM diagnostic_orders
+          WHERE order_id IN (
+              SELECT order_id
+              FROM diagnostic_examinations
+              WHERE examination_id IN (SELECT examination_id
+                                       FROM radiology_examinations))));
+
+
+-- =====================================================================
+-- Q17 (rerun by Lamees, LA-4): runs unchanged on the Phase 2 schema.
+-- =====================================================================
+-- Query 17
+-- Find all admissions during which the patient received more than one distinct ICD-9 diagnosis. Display the patient name, admission identifier, and number of distinct ICD-9 codes.
+--
+-- Q17: Find admissions with more than one distinct ICD-9 code.
+-- Repeated records of the same code count only once.
+SELECT
+    p.first_name,
+    p.last_name,
+    a.admission_id,a.patient_id,
+    COUNT(DISTINCT d.icd9_code) AS distinct_icd9_count
+FROM patients AS p
+JOIN admissions AS a
+    ON a.patient_id = p.patient_id
+JOIN diagnoses AS d
+    ON d.admission_id = a.admission_id
+GROUP BY
+    p.patient_id,
+    p.first_name,
+    p.last_name,
+    a.admission_id
+HAVING COUNT(DISTINCT d.icd9_code) > 1
+ORDER BY  a.admission_id ;
