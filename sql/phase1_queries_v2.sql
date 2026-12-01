@@ -205,3 +205,114 @@ JOIN icd9_dictionary icd
 WHERE a.admission_status = 'Deceased'
   AND d.diagnosis_type = 'Primary';
 
+
+-- =====================================================================
+-- Q05 (rerun by Youssef, YO-6): runs unchanged on the Phase 2 schema.
+-- =====================================================================
+-- Query 05
+-- Find all ICU or CCU unit stays that lasted more than seven days. Display the patient name, unit type, unit entry time, unit exit time, and calculated length of stay.
+--
+-- Q5: Find ICU or CCU stays longer than 7 days.
+-- Join patients, admissions, unit stays, and hospital units.
+-- Only include completed stays lasting strictly more than 7 days.
+SELECT
+    p.first_name,
+    p.last_name,
+    hu.unit_type,
+    us.entry_datetime,
+    us.exit_datetime,
+    ROUND(
+        EXTRACT(EPOCH FROM
+            (us.exit_datetime - us.entry_datetime)
+        ) / 86400.0,
+        2
+    ) AS length_of_stay_days
+FROM patients p
+JOIN admissions a
+    ON p.patient_id = a.patient_id
+JOIN unit_stays us
+    ON a.admission_id = us.admission_id
+JOIN hospital_units hu
+    ON us.unit_id = hu.unit_id
+WHERE hu.unit_type IN ('ICU', 'CCU')
+  AND us.exit_datetime IS NOT NULL
+  AND us.exit_datetime - us.entry_datetime > INTERVAL '7 days'
+ORDER BY length_of_stay_days DESC;
+
+-- =====================================================================
+-- Q07 (rerun by Youssef, YO-6): runs unchanged on the Phase 2 schema.
+-- =====================================================================
+-- Query 07
+-- List all patients who entered the hospital through the Emergency Department and were later transferred to an ICU or CCU during the same admission.
+--
+-- Q7: Find patients admitted through the Emergency Department
+-- who subsequently entered ICU or CCU during the same admission.
+SELECT DISTINCT
+    p.first_name,
+    p.last_name,
+    a.admission_id,
+    a.admission_datetime,
+    hu.unit_type,
+    us.entry_datetime
+FROM patients p
+JOIN admissions a
+    ON p.patient_id = a.patient_id
+JOIN unit_stays us
+    ON a.admission_id = us.admission_id
+JOIN hospital_units hu
+    ON us.unit_id = hu.unit_id
+WHERE a.admission_source = 'Emergency Department'
+  AND hu.unit_type IN ('ICU', 'CCU')
+  AND us.entry_datetime > a.admission_datetime
+ORDER BY a.admission_id, us.entry_datetime;
+
+-- =====================================================================
+-- Q09 (rerun by Youssef, YO-6): runs unchanged on the Phase 2 schema.
+-- =====================================================================
+-- Query 09
+-- Calculate the average length of stay for each critical care unit type, such as MICU, SICU, ICU, and CCU. Display the unit type and its average length of stay.
+--
+-- Q9: Calculate the average length of stay for each
+-- critical-care unit type: MICU, SICU, ICU, and CCU.
+-- Include only completed stays.
+SELECT
+    hu.unit_type,
+    ROUND(
+        AVG(
+            EXTRACT(EPOCH FROM (
+                us.exit_datetime - us.entry_datetime
+            )) / 86400.0
+        ),
+        2
+    ) AS average_stay_days
+FROM unit_stays us
+JOIN hospital_units hu
+    ON us.unit_id = hu.unit_id
+WHERE hu.unit_type IN ('MICU', 'SICU', 'ICU', 'CCU')
+  AND us.exit_datetime IS NOT NULL
+GROUP BY hu.unit_type
+ORDER BY hu.unit_type;
+
+-- =====================================================================
+-- Q12 (rerun by Youssef, YO-6): runs unchanged on the Phase 2 schema.
+-- =====================================================================
+-- Query 12
+-- Find all patients whose discharge-summary clinical note contains the keyword “recovery”. The search should be case-insensitive.
+--
+-- Q12: Find patients whose discharge-summary clinical
+-- notes contain "recovery", regardless of capitalization.
+SELECT DISTINCT
+    p.first_name,
+    p.last_name,
+    a.admission_id,
+    cn.note_datetime,
+    cn.note_contents
+FROM patients p
+JOIN admissions a
+    ON p.patient_id = a.patient_id
+JOIN clinical_notes cn
+    ON a.admission_id = cn.admission_id
+WHERE cn.note_type = 'Discharge Summary'
+  AND cn.note_contents ILIKE '%recovery%'
+ORDER BY p.last_name, p.first_name, a.admission_id;
+
