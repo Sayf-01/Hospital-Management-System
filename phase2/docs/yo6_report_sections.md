@@ -1,15 +1,15 @@
-﻿# YO-6 â€” Query reruns, reconciliation and validation
+# YO-6 — Query reruns, reconciliation and validation
 
 **Course** SOEN 363, Project Phase 2
 **Contributor** Youssef (YO-6)
 **Verification date** November 30, 2026
 **Baseline** Merged commit `57015d3`
 
-## Task 2 â€” Relationship and chronology checks (items 7â€“8)
+## Task 2 — Relationship and chronology checks (items 7–8)
 
 The checker operates on cleaned records and resolves identifiers by source and local key. For example, a unit stay must resolve both its admission and hospital unit within its own source. A diagnosis must resolve its admission, patient and local ICD-9 dictionary code. The patient recorded on a diagnosis or diagnostic order must also agree with the patient on its admission.
 
-A missing required parent causes quarantine. The checker distinguishes a reference to an already quarantined parent from a reference that could never be resolved. It checks parents before dependents, so a rejected examination can also invalidate its linked radiology examination and report. A clinical-note author, ordering physician, radiologist and surgeon are required. An unresolved optional staff reference, such as a triage nurse or a unit stayâ€™s responsible physician, is cleared and flagged while the valid row is retained.
+A missing required parent causes quarantine. The checker distinguishes a reference to an already quarantined parent from a reference that could never be resolved. It checks parents before dependents, so a rejected examination can also invalidate its linked radiology examination and report. A clinical-note author, ordering physician, radiologist and surgeon are required. An unresolved optional staff reference, such as a triage nurse or a unit stay’s responsible physician, is cleared and flagged while the valid row is retained.
 
 The checker compares clinical timestamps in UTC. A completed admission must have a discharge strictly after admission, and an open admission cannot have a discharge timestamp. Admission must occur on or after birth and cannot begin after the recorded date of death. A deceased admission must refer to a deceased patient whose recorded death falls within the admission. Unit entry must fall within the admission. A supplied exit must be after entry and within the admission, or the optional exit is cleared and flagged. A later stay is quarantined if its entry precedes a known earlier exit in that admission. Touching endpoints are allowed, and an unknown exit cannot establish overlap.
 
@@ -19,17 +19,17 @@ Diagnoses, clinical notes, orders and surgery must fall within the admission. Ex
 
 **Constructed test cases.** The relationship tests exercise a parent ID present only in a different source, an unresolved optional staff link, a rejected examination with dependent radiology records, overlapping and boundary-touching unit stays, and a death outside the admission window. The invalid-Primary test verifies that the admission and valid children survive. These cases exercise the checker independently of the frozen data. [Relationship tests](../../pipeline/test_check_relations.py)
 
-## Task 4 â€” Python import into PostgreSQL
+## Task 4 — Python import into PostgreSQL
 
 The importer uses psycopg with connection settings from `.env` and explicitly selects `hospital_phase2`. It checks that the integrated CSVs exist before loading. CSV headers are validated against insertable columns, fields are read as strings to preserve values such as ICD-9 codes with leading zeros, and empty fields are converted to SQL NULL. The load order puts source metadata, reference data and patients before admissions and their dependent records. Table and column identifiers are quoted through psycopg, and row values are supplied separately as parameters. For exported IDs in identity columns defined as GENERATED ALWAYS, the importer explicitly permits the supplied values.
 
 The import installs the Schema v2 DDL and the repository trigger script within the import transaction. Batch inserts use savepoints. After a batch failure, diagnostic row replay runs in a rollback-only savepoint and identifies the failing CSV row and SQLSTATE where possible. A propagated failure rolls back the rebuild. Once loading succeeds, the importer discovers actual identity columns and restarts sequences beyond the loaded key range using the configured increment. Empty tables restart at the configured start.
 
-The full runner checks the server database name before the rebuild and verifies exact table counts, quarantine audit counts and duplicates, and the next identity values before the outer transaction commits. The rebuild requires explicit authorization, and a repeat rebuild reloads the same data-derived inputs rather than appending rows. YO-4 implemented the rebuild and mock-based verification tests. The merged SA-5 report records an earlier live rebuild for its query reruns. YO-6 ran the data-only pipeline, repeated the non-destructive automated tests, and verified the existing database through read-only queries. [Importer](../../pipeline/import_db.py) Â· [Runner](../../run_all.py) Â· [Earlier SA-5 evidence](sa5_query_reruns.md)
+The full runner checks the server database name before the rebuild and verifies exact table counts, quarantine audit counts and duplicates, and the next identity values before the outer transaction commits. The rebuild requires explicit authorization, and a repeat rebuild reloads the same data-derived inputs rather than appending rows. YO-4 implemented the rebuild and mock-based verification tests. The merged SA-5 report records an earlier live rebuild for its query reruns. YO-6 ran the data-only pipeline, repeated the non-destructive automated tests, and verified the existing database through read-only queries. [Importer](../../pipeline/import_db.py) · [Runner](../../run_all.py) · [Earlier SA-5 evidence](sa5_query_reruns.md)
 
-## Tasks 5 and 6 â€” Validation and integrity summary
+## Tasks 5 and 6 — Validation and integrity summary
 
-Task 5â€™s detail query returned 43 records, all in Rule 9. Task 6 Query 6 uses `UNION ALL` to combine one aggregate per rule. Each `COUNT(*)` returns zero for an empty rule result, so the output records which checks ran and passed even when no violation rows exist. Counts are per rule and may overlap in general. The two statements agreed on all 11 categories in the same read-only snapshot.
+Task 5’s detail query returned 43 records, all in Rule 9. Task 6 Query 6 uses `UNION ALL` to combine one aggregate per rule. Each `COUNT(*)` returns zero for an empty rule result, so the output records which checks ran and passed even when no violation rows exist. Counts are per rule and may overlap in general. The two statements agreed on all 11 categories in the same read-only snapshot.
 
 | Rule | Task 6 Query 6 check_name | violation_count |
 | ---: | --- | ---: |
@@ -45,11 +45,11 @@ Task 5â€™s detail query returned 43 records, all in Rule 9. Task 6 Query 6 
 | 10 | Discharge information and admission status | 0 |
 | 11 | Required fields and valid categories | 0 |
 
-The other ten categories passed. The missing Primary diagnosis is a documented data-quality limitation in the regenerated checker flags and the SQL validation results. Supplying a diagnosis would introduce unsupported clinical information, and deleting these admissions would remove independently valid care records. [Task 5 SQL](../../sql/validation.sql) Â· [Task 6 Query 6 SQL](../../sql/task6_queries.sql)
+The other ten categories passed. The missing Primary diagnosis is a documented data-quality limitation in the regenerated checker flags and the SQL validation results. Supplying a diagnosis would introduce unsupported clinical information, and deleting these admissions would remove independently valid care records. [Task 5 SQL](../../sql/validation.sql) · [Task 6 Query 6 SQL](../../sql/task6_queries.sql)
 
 ## Phase 1 query reruns
 
-All four original SQL statements ran unchanged on `hospital_phase2`. The final SQL is in [phase1_queries_v2.sql](../../sql/phase1_queries_v2.sql). The comparison below uses the Phase 1 `COPY` records in the checked-in [data.sql](../../data/data.sql), evaluated offline with the original predicates, joins, distinct projections and rounding. As a baseline check, the dump reproduced every patient identifier, name and admission count in the teamâ€™s Phase 1 Q6 CSV. PostgreSQL reported that `hospital_management` does not exist on the configured server, so the Phase 1 column represents the repository snapshot.
+All four original SQL statements ran unchanged on `hospital_phase2`. The final SQL is in [phase1_queries_v2.sql](../../sql/phase1_queries_v2.sql). The comparison below uses the Phase 1 `COPY` records in the checked-in [data.sql](../../data/data.sql), evaluated offline with the original predicates, joins, distinct projections and rounding. As a baseline check, the dump reproduced every patient identifier, name and admission count in the team’s Phase 1 Q6 CSV. PostgreSQL reported that `hospital_management` does not exist on the configured server, so the Phase 1 column represents the repository snapshot.
 
 | Query | What it asks | Phase 1 snapshot rows | Phase 2 live rows | SQL changed? |
 | --- | --- | ---: | ---: | --- |
@@ -62,7 +62,7 @@ All four original SQL statements ran unchanged on `hospital_phase2`. The final S
 
 **Q7.** The unchanged query returns 165 distinct output rows across 165 admissions and 152 patients, compared with 12 rows across nine admissions and six patients in the Phase 1 snapshot. The four-source dataset supplies more qualifying encounters, and the query still requires the same admission and a unit entry strictly later than admission.
 
-**Q9.** The unchanged query returns all four unit types in both datasets. The completed-stay populations grew from 2â€“11 per unit in the Phase 1 snapshot to 345â€“351 per unit in Phase 2, with lower mean stays in all four units.
+**Q9.** The unchanged query returns all four unit types in both datasets. The completed-stay populations grew from 2–11 per unit in the Phase 1 snapshot to 345–351 per unit in Phase 2, with lower mean stays in all four units.
 
 | Unit | Phase 1 completed stays | Phase 1 mean days | Phase 2 completed stays | Phase 2 mean days |
 | --- | ---: | ---: | ---: | ---: |
@@ -75,20 +75,20 @@ All four original SQL statements ran unchanged on `hospital_phase2`. The final S
 
 ### Q5 screenshot evidence
 
-The Phase 1 reportâ€™s Q5 slot showed Q20 output according to the assignment correction. Replace it with a Data Output capture from the original Phase 1 database when that database is available. The repository snapshot indicates three rows, with durations 8.00, 8.00 and 7.04 days.
+The Phase 1 report’s Q5 slot showed Q20 output according to the assignment correction. Replace it with a Data Output capture from the original Phase 1 database when that database is available. The repository snapshot indicates three rows, with durations 8.00, 8.00 and 7.04 days.
 
 1. In pgAdmin, open Query Tool on `hospital_management`. Execute `BEGIN READ ONLY;` and then `SELECT current_database(), current_setting('transaction_read_only');` in that tab. Verify `hospital_management` and `on`.
 2. Paste and execute the exact Q5 SQL below as a separate selection in the same tab. Capture the Data Output grid with the database context visible. Save it as `q05_phase1.png`, then execute `ROLLBACK;`.
 3. Open a separate Query Tool on `hospital_phase2`. Execute `BEGIN READ ONLY;`, `SET LOCAL TIME ZONE 'UTC';`, and the same connection check. Execute the same Q5 SQL, capture all four rows as `q05_phase2.png`, and execute `ROLLBACK;`. Rows with equal durations may display in a different order.
 
-**Phase 1 screenshot placeholder** â€” `q05_phase1.png`
-**Phase 2 screenshot placeholder** â€” `q05_phase2.png`
+**Phase 1 screenshot placeholder** — `q05_phase1.png`
+**Phase 2 screenshot placeholder** — `q05_phase2.png`
 
 ## Reconciliation
 
 The [reconciliation CSV](../../reports/reconciliation.csv) contains all 60 source/entity rows and five total rows. Raw counts include malformed instances. The loader yields 30,089 parsed rows from 30,091 raw instances, so the two broken lines are subtracted only once. The cleaning stage removes 126 exact duplicates, 47 within-source patient duplicates and 70 quarantine records. The corrected checker accepts all 29,846 cleaned rows and flags 43 admissions. Integration records zero rejections and zero unresolved optional links.
 
-For patient attribution, each global patient ID is counted once under its earliest source and local ID in the live patient source map. This follows the integration ordering used to assign global IDs. Thirteen B records and twelve D records share an ID with an earlier source and are counted as merges. The attribution is for counting patients and can differ from the source used for a particular merged field. For ICD-9, the shared dictionary is attributed to A, the first source in integration order, and the 120 repeated codes in B, C and D are included in â€œDuplicates removed.â€ The live database has one row per code and one row per global patient ID.
+For patient attribution, each global patient ID is counted once under its earliest source and local ID in the live patient source map. This follows the integration ordering used to assign global IDs. Thirteen B records and twelve D records share an ID with an earlier source and are counted as merges. The attribution is for counting patients and can differ from the source used for a particular merged field. For ICD-9, the shared dictionary is attributed to A, the first source in integration order, and the 120 repeated codes in B, C and D are included in “Duplicates removed.” The live database has one row per code and one row per global patient ID.
 
 | Source | Raw | Broken lines | Cleaning quarantines | Duplicates removed | Check quarantines | Patient merges | Final source-derived rows |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -98,7 +98,7 @@ For patient attribution, each global patient ID is counted once under its earlie
 | D | 7,741 | 0 | 20 | 77 | 0 | 12 | 7,632 |
 | **Total** | **30,091** | **2** | **70** | **293** | **0** | **25** | **29,701** |
 
-**Bridge to the database.** 29,846 accepted rows âˆ’ 120 shared ICD-9 copies âˆ’ 25 patient merges = 29,701 source-derived rows. Adding 4 source metadata rows, 2,400 patient mappings and 10 match candidates gives 32,115 integrated rows before the audit. Adding 72 audit rows (2 loader and 70 cleaning rejections) gives 32,187 rows across 19 tables. Integration rejections contribute zero. The audit and matching tables account for pipeline activity and are excluded from source-record totals. All 60 equations balance, and the database gap is zero.
+**Bridge to the database.** 29,846 accepted rows − 120 shared ICD-9 copies − 25 patient merges = 29,701 source-derived rows. Adding 4 source metadata rows, 2,400 patient mappings and 10 match candidates gives 32,115 integrated rows before the audit. Adding 72 audit rows (2 loader and 70 cleaning rejections) gives 32,187 rows across 19 tables. Integration rejections contribute zero. The audit and matching tables account for pipeline activity and are excluded from source-record totals. All 60 equations balance, and the database gap is zero.
 
 ### Exact PostgreSQL counts
 
@@ -125,7 +125,7 @@ For patient attribution, each global patient ID is counted once under its earlie
 
 ### Individual contribution and AI assistance
 
-Youssef is responsible for the YO-6 deliverables. OpenAI Codex assisted with inspecting the merged implementation, executing the data-only pipeline and read-only checks, calculating reconciliation, exporting the query results and drafting this report. The command results and exports are from the assistantâ€™s verification session. The pgAdmin screenshots are reserved for manual capture.
+Youssef is responsible for the YO-6 deliverables. OpenAI Codex assisted with inspecting the merged implementation, executing the data-only pipeline and read-only checks, calculating reconciliation, exporting the query results and drafting this report. The command results and exports are from the assistant’s verification session. The pgAdmin screenshots are reserved for manual capture.
 
 ## SQL used for the reruns
 
@@ -223,7 +223,7 @@ ORDER BY hu.unit_type;
 
 ```sql
 -- Query 12
--- Find all patients whose discharge-summary clinical note contains the keyword â€œrecoveryâ€. The search should be case-insensitive.
+-- Find all patients whose discharge-summary clinical note contains the keyword “recovery”. The search should be case-insensitive.
 --
 -- Q12: Find patients whose discharge-summary clinical
 -- notes contain "recovery", regardless of capitalization.
