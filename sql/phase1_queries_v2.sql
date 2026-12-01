@@ -287,7 +287,6 @@ GROUP BY
     a.admission_id
 HAVING COUNT(DISTINCT d.icd9_code) > 1
 ORDER BY  a.admission_id ;
-=======
 -- =====================================================================
 -- Q05 (rerun by Youssef, YO-6): runs unchanged on the Phase 2 schema.
 -- =====================================================================
