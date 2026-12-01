@@ -1,0 +1,453 @@
+source,entity,field,inferred_type,missing,example
+A,admissions,ADM_ID,integer,0,1
+A,admissions,PAT_ID,integer,0,1
+A,admissions,ADMITTING_PROFESSIONAL_ID,integer,0,6
+A,admissions,ADMIT_AT,timestamp,0,2026-01-06 08:00
+A,admissions,DISCHARGE_AT,timestamp,47,2026-01-14 08:00
+A,admissions,ADMISSION_TYPE,text,0,Emergency
+A,admissions,ADMISSION_SOURCE,text,0,Emergency Department
+A,admissions,REASON_FOR_ADMISSION,text,0,Synthetic encounter
+A,admissions,CURRENT_CONDITION,empty,960,
+A,admissions,INSURANCE_INFO,empty,960,
+A,admissions,ADMISSION_STATUS,text,0,Discharged
+A,clinical_notes,NOTE_ID,integer,0,1
+A,clinical_notes,ADM_ID,integer,0,1
+A,clinical_notes,AUTHOR_ID,integer,0,41
+A,clinical_notes,NOTE_TYPE,text,0,Discharge Summary
+A,clinical_notes,NOTE_DATETIME,timestamp,0,2026-01-14 08:00
+A,clinical_notes,NOTE_CONTENTS,text,4,Recovery documented in synthetic summary
+A,diagnoses,DIAG_ID,integer,0,1
+A,diagnoses,PAT_ID,integer,0,1
+A,diagnoses,ADM_ID,integer,0,1
+A,diagnoses,ICD9_CODE,decimal,0,518.81
+A,diagnoses,DIAGNOSING_PHYSICIAN_ID,integer,0,41
+A,diagnoses,DIAGNOSIS_DATETIME,timestamp,0,2026-01-06 09:00
+A,diagnoses,DIAGNOSIS_TYPE,text,0,Primary
+A,diagnostic_examinations,EXAMINATION_ID,integer,0,1
+A,diagnostic_examinations,ORDER_ID,integer,0,1
+A,diagnostic_examinations,PERFORMED_BY_ID,integer,0,5
+A,diagnostic_examinations,EXAMINATION_TYPE,text,0,Chest X-Ray
+A,diagnostic_examinations,EXAMINATION_DATETIME,timestamp,0,2026-01-06 08:40
+A,diagnostic_examinations,EXAMINATION_STATUS,text,0,Completed
+A,diagnostic_examinations,RESULT_SUMMARY,text,0,Synthetic result
+A,diagnostic_orders,ORDER_ID,integer,0,1
+A,diagnostic_orders,PAT_ID,integer,0,1
+A,diagnostic_orders,ADM_ID,integer,0,1
+A,diagnostic_orders,ORDERING_PHYSICIAN_ID,integer,0,6
+A,diagnostic_orders,ORDER_DATETIME,timestamp,0,2026-01-06 08:20
+A,diagnostic_orders,REQUESTED_EXAMINATION,text,0,Chest X-Ray
+A,diagnostic_orders,CLINICAL_REASON,text,0,Synthetic diagnostic workup
+A,diagnostic_orders,PRIORITY,text,0,STAT
+A,diagnostic_orders,ORDER_STATUS,text,0,Completed
+A,discharge_records,DISCHARGE_ID,integer,0,1
+A,discharge_records,ADM_ID,integer,0,1
+A,discharge_records,RESPONSIBLE_PHYSICIAN_ID,integer,0,6
+A,discharge_records,DISCHARGE_DESTINATION,text,0,Home
+A,discharge_records,DISCHARGE_CONDITION,text,0,Improved
+A,discharge_records,PRESCRIBED_MEDICATIONS,empty,903,
+A,discharge_records,FOLLOW_UP_INSTRUCTIONS,text,11,Synthetic follow-up advice
+A,discharge_records,FOLLOW_UP_APPOINTMENT_DATETIME,empty,903,
+A,healthcare_professionals,STAFF_ID,integer,0,1
+A,healthcare_professionals,FNAME,text,0,StaffA001
+A,healthcare_professionals,LNAME,text,0,ProviderA001
+A,healthcare_professionals,ROLE,text,0,Physician
+A,healthcare_professionals,SPECIALTY,empty,48,
+A,hospital_units,UNIT_ID,integer,0,1
+A,hospital_units,UNIT_NAME,text,0,Emergency 1
+A,hospital_units,UNIT_TYPE,text,0,Emergency
+A,icd9_dictionary,ICD9_CODE,decimal,0,038.9
+A,icd9_dictionary,OFFICIAL_TITLE,text,0,Unspecified septicemia
+A,icd9_dictionary,DESCRIPTION,empty,40,
+A,icd9_dictionary,DISEASE_CATEGORY,empty,40,
+A,patients,PAT_ID,integer,0,1
+A,patients,FNAME,text,0,GivenA0001
+A,patients,LNAME,text,0,PatientA0001
+A,patients,DOB,date,0,2010-01-05
+A,patients,SEX,text,0,M
+A,patients,HIN,text,5,P2-A-00001
+A,patients,ADDR,text,0,Synthetic address A-1
+A,patients,PHONE_NUMBER,text,53,555-0101
+A,patients,EMERG_CONTACT,text,0,Synthetic contact 1
+A,patients,STATUS,text,0,Alive
+A,patients,DOD,timestamp,570,2026-02-20 17:00
+A,radiology_examinations,RADIOLOGY_ID,integer,0,1
+A,radiology_examinations,EXAMINATION_ID,integer,0,1
+A,radiology_examinations,REFERRING_PHYSICIAN_ID,integer,0,6
+A,radiology_examinations,TECHNICIAN_ID,integer,0,5
+A,radiology_examinations,BODY_AREA,text,0,Chest
+A,radiology_examinations,IMAGE_LINK,empty,86,
+A,radiology_reports,REPORT_ID,integer,0,1
+A,radiology_reports,RADIOLOGY_ID,integer,0,1
+A,radiology_reports,RADIOLOGIST_ID,integer,0,44
+A,radiology_reports,REPORT_DATETIME,timestamp,0,2026-01-06 09:40
+A,radiology_reports,FINDINGS,text,0,Synthetic imaging findings
+A,radiology_reports,IMPRESSION,text,0,Synthetic impression
+A,surgical_procedures,PROCEDURE_ID,integer,0,1
+A,surgical_procedures,ADM_ID,integer,0,1
+A,surgical_procedures,SURGEON_ID,integer,0,17
+A,surgical_procedures,PROCEDURE_NAME,text,0,Coronary artery bypass grafting
+A,surgical_procedures,PROCEDURE_DATETIME,timestamp,0,2026-01-06 09:00
+A,surgical_procedures,OPERATING_ROOM,text,0,OR-1
+A,surgical_procedures,PROCEDURE_NOTES,text,0,Synthetic procedure note
+A,triage_assessments,TRIAGE_ID,integer,0,1
+A,triage_assessments,ADM_ID,integer,0,1
+A,triage_assessments,NURSE_ID,integer,0,33
+A,triage_assessments,ASSESSMENT_DATETIME,timestamp,0,2026-01-06 08:10
+A,triage_assessments,PRIORITY_LEVEL,integer,0,1
+A,triage_assessments,BLOOD_PRESSURE,text,0,120/80
+A,triage_assessments,HEART_RATE,integer,0,72
+A,triage_assessments,RESPIRATORY_RATE,integer,0,16
+A,triage_assessments,BODY_TEMPERATURE,decimal,0,97.5
+A,triage_assessments,OXYGEN_SATURATION,decimal,0,98.0
+A,triage_assessments,PAIN_LEVEL,integer,0,0
+A,triage_assessments,REPORTED_SYMPTOMS,text,0,Synthetic triage presentation
+A,triage_assessments,KNOWN_ALLERGIES,empty,903,
+A,triage_assessments,CURRENT_MEDICATIONS,empty,903,
+A,unit_stays,UNIT_STAY_ID,integer,0,1
+A,unit_stays,ADM_ID,integer,0,1
+A,unit_stays,UNIT_ID,integer,0,1
+A,unit_stays,RESPONSIBLE_PHYSICIAN_ID,integer,0,1
+A,unit_stays,WARD_AND_ROOM,text,0,W1-01
+A,unit_stays,BED_NUMBER,integer,0,1
+A,unit_stays,ENTRY_DATETIME,timestamp,0,2026-01-06 08:00
+A,unit_stays,EXIT_DATETIME,timestamp,1,2026-01-06 10:00
+A,unit_stays,REASON_FOR_TRANSFER,text,904,Transfer to ICU
+B,admissions,admission_no,integer,0,1
+B,admissions,patient_no,integer,0,1
+B,admissions,admitting_professional_id,integer,0,26
+B,admissions,arrival_time,timestamp,0,15.06.2026 08:00
+B,admissions,departure_time,timestamp,53,23.06.2026 08:00
+B,admissions,admission_type,text,0,Notfall
+B,admissions,admission_source,text,0,Emergency Department
+B,admissions,reason_for_admission,text,0,Synthetic encounter
+B,admissions,current_condition,empty,1061,
+B,admissions,insurance_info,empty,1061,
+B,admissions,admission_status,text,0,Discharged
+B,clinical_notes,note_id,integer,0,1
+B,clinical_notes,admission_no,integer,0,1
+B,clinical_notes,author_id,integer,0,51
+B,clinical_notes,note_type,text,0,Discharge Summary
+B,clinical_notes,note_datetime,timestamp,0,23.06.2026 08:00
+B,clinical_notes,note_contents,text,4,Recovery documented in synthetic summary
+B,diagnoses,diagnosis_no,integer,0,1
+B,diagnoses,patient_no,integer,0,1
+B,diagnoses,admission_no,integer,0,1
+B,diagnoses,icd9,text,0,465.9
+B,diagnoses,diagnosing_physician_id,integer,0,6
+B,diagnoses,diagnosis_datetime,timestamp,0,15.06.2026 09:00
+B,diagnoses,diagnosis_type,text,0,Primary
+B,diagnostic_examinations,examination_id,integer,0,1
+B,diagnostic_examinations,order_id,integer,0,1
+B,diagnostic_examinations,performed_by_id,integer,0,45
+B,diagnostic_examinations,examination_type,text,0,Chest X-Ray
+B,diagnostic_examinations,examination_datetime,timestamp,0,15.06.2026 08:40
+B,diagnostic_examinations,examination_status,text,0,Completed
+B,diagnostic_examinations,result_summary,text,0,Synthetic result
+B,diagnostic_orders,order_id,integer,0,1
+B,diagnostic_orders,patient_no,integer,0,1
+B,diagnostic_orders,admission_no,integer,0,1
+B,diagnostic_orders,ordering_physician_id,integer,0,6
+B,diagnostic_orders,order_datetime,timestamp,0,15.06.2026 08:20
+B,diagnostic_orders,requested_examination,text,0,Chest X-Ray
+B,diagnostic_orders,clinical_reason,text,0,Synthetic diagnostic workup
+B,diagnostic_orders,priority,text,0,STAT
+B,diagnostic_orders,order_status,text,0,Completed
+B,discharge_records,discharge_id,integer,0,1
+B,discharge_records,admission_no,integer,0,1
+B,discharge_records,responsible_physician_id,integer,0,36
+B,discharge_records,discharge_destination,text,0,Home
+B,discharge_records,discharge_condition,text,0,Improved
+B,discharge_records,prescribed_medications,empty,988,
+B,discharge_records,follow_up_instructions,text,13,Synthetic follow-up advice
+B,discharge_records,follow_up_appointment_datetime,empty,988,
+B,healthcare_professionals,staff_no,integer,0,1
+B,healthcare_professionals,given_name,text,0,StaffB001
+B,healthcare_professionals,family_name,text,0,ProviderB001
+B,healthcare_professionals,role,text,0,Physician
+B,healthcare_professionals,specialty,empty,52,
+B,hospital_units,unit_id,integer,0,1
+B,hospital_units,unit_name,text,0,Emergency 1
+B,hospital_units,unit_type,text,0,Emergency
+B,icd9_dictionary,icd9,decimal,0,038.9
+B,icd9_dictionary,official_title,text,0,Unspecified septicemia
+B,icd9_dictionary,description,empty,40,
+B,icd9_dictionary,disease_category,empty,40,
+B,patients,patient_no,integer,0,1
+B,patients,given_name,text,0,GivenB0001
+B,patients,family_name,text,0,PatientB0001
+B,patients,birth_date,date,0,04.05.2010
+B,patients,sex,text,0,Male
+B,patients,insurance_no,text,5,P2-B-00001
+B,patients,address,text,0,Synthetic address B-1
+B,patients,phone_number,text,59,555-0101
+B,patients,emergency_contact_info,text,0,Synthetic contact 1
+B,patients,life_status,text,0,Alive
+B,patients,date_of_death,timestamp,623,20.07.2026 22:00
+B,radiology_examinations,radiology_id,integer,0,1
+B,radiology_examinations,examination_id,integer,0,1
+B,radiology_examinations,referring_physician_id,integer,0,6
+B,radiology_examinations,technician_id,integer,0,45
+B,radiology_examinations,body_area,text,0,Chest
+B,radiology_examinations,image_link,empty,94,
+B,radiology_reports,report_id,integer,0,1
+B,radiology_reports,radiology_id,integer,0,1
+B,radiology_reports,radiologist_id,integer,0,39
+B,radiology_reports,report_datetime,timestamp,0,15.06.2026 09:40
+B,radiology_reports,findings,text,0,Synthetic imaging findings
+B,radiology_reports,impression,text,0,Synthetic impression
+B,surgical_procedures,procedure_id,integer,0,1
+B,surgical_procedures,admission_no,integer,0,1
+B,surgical_procedures,surgeon_id,integer,0,52
+B,surgical_procedures,procedure_name,text,0,Coronary artery bypass grafting
+B,surgical_procedures,procedure_datetime,timestamp,0,15.06.2026 09:00
+B,surgical_procedures,operating_room,text,0,OR-1
+B,surgical_procedures,procedure_notes,text,0,Synthetic procedure note
+B,triage_assessments,triage_id,integer,0,1
+B,triage_assessments,admission_no,integer,0,1
+B,triage_assessments,nurse_id,integer,0,8
+B,triage_assessments,assessment_datetime,timestamp,0,15.06.2026 08:10
+B,triage_assessments,priority_level,text,0,P1
+B,triage_assessments,blood_pressure,text,0,120/80
+B,triage_assessments,heart_rate,integer,0,72
+B,triage_assessments,respiratory_rate,integer,0,16
+B,triage_assessments,body_temperature,decimal,0,"36,4"
+B,triage_assessments,oxygen_saturation,decimal,0,"98,0"
+B,triage_assessments,pain_level,integer,0,0
+B,triage_assessments,reported_symptoms,text,0,Synthetic triage presentation
+B,triage_assessments,known_allergies,empty,988,
+B,triage_assessments,current_medications,empty,988,
+B,unit_stays,unit_stay_id,integer,0,1
+B,unit_stays,admission_no,integer,0,1
+B,unit_stays,unit_id,integer,0,1
+B,unit_stays,responsible_physician_id,integer,0,51
+B,unit_stays,ward_and_room,text,0,W1-01
+B,unit_stays,bed_number,integer,0,1
+B,unit_stays,entry_datetime,timestamp,0,15.06.2026 08:00
+B,unit_stays,exit_datetime,timestamp,1,15.06.2026 10:00
+B,unit_stays,reason_for_transfer,text,989,Transfer to ICU
+C,admissions,@id,integer,0,1
+C,admissions,source_patient_id,integer,0,1
+C,admissions,admittingProfessionalId,integer,0,1
+C,admissions,admissionDatetime,timestamp,0,2026-01-06T08:00:00+09:00
+C,admissions,dischargeDatetime,timestamp,50,2026-01-14T08:00:00+09:00
+C,admissions,admissionType,text,0,Emergency
+C,admissions,admissionSource,text,0,Emergency Department
+C,admissions,reasonForAdmission,text,0,Synthetic encounter
+C,admissions,currentCondition,empty,990,
+C,admissions,insuranceInfo,empty,990,
+C,admissions,admissionStatus,text,0,Discharged
+C,clinical_notes,@id,integer,0,1
+C,clinical_notes,source_admission_id,integer,0,1
+C,clinical_notes,authorId,integer,0,26
+C,clinical_notes,noteType,text,0,Discharge Summary
+C,clinical_notes,noteDatetime,timestamp,0,2026-01-14T08:00:00+09:00
+C,clinical_notes,noteContents,text,4,Recovery documented in synthetic summary
+C,diagnoses,@id,integer,0,1
+C,diagnoses,source_patient_id,integer,0,1
+C,diagnoses,source_admission_id,integer,0,1
+C,diagnoses,icd9Code,decimal,0,008.45
+C,diagnoses,diagnosingPhysicianId,integer,0,26
+C,diagnoses,diagnosisDatetime,timestamp,0,2026-01-06T09:00:00+09:00
+C,diagnoses,diagnosisType,text,0,Primary
+C,diagnostic_examinations,@id,integer,0,1
+C,diagnostic_examinations,source_order_id,integer,0,1
+C,diagnostic_examinations,performedById,integer,0,45
+C,diagnostic_examinations,examinationType,text,0,Chest X-Ray
+C,diagnostic_examinations,examinationDatetime,timestamp,0,2026-01-06T08:40:00+09:00
+C,diagnostic_examinations,examinationStatus,text,0,Completed
+C,diagnostic_examinations,resultSummary,text,0,Synthetic result
+C,diagnostic_orders,@id,integer,0,1
+C,diagnostic_orders,source_patient_id,integer,0,1
+C,diagnostic_orders,source_admission_id,integer,0,1
+C,diagnostic_orders,orderingPhysicianId,integer,0,36
+C,diagnostic_orders,orderDatetime,timestamp,0,2026-01-06T08:20:00+09:00
+C,diagnostic_orders,requestedExamination,text,0,Chest X-Ray
+C,diagnostic_orders,clinicalReason,text,0,Synthetic diagnostic workup
+C,diagnostic_orders,priority,text,0,STAT
+C,diagnostic_orders,orderStatus,text,0,Completed
+C,discharge_records,@id,integer,0,1
+C,discharge_records,source_admission_id,integer,0,1
+C,discharge_records,responsiblePhysicianId,integer,0,41
+C,discharge_records,dischargeDestination,text,0,Home
+C,discharge_records,dischargeCondition,text,0,Improved
+C,discharge_records,prescribedMedications,empty,931,
+C,discharge_records,followUpInstructions,text,12,Synthetic follow-up advice
+C,discharge_records,followUpAppointmentDatetime,empty,931,
+C,healthcare_professionals,@id,integer,0,1
+C,healthcare_professionals,name/@first,text,0,StaffC001
+C,healthcare_professionals,name/@last,text,0,ProviderC001
+C,healthcare_professionals,role,text,0,Physician
+C,healthcare_professionals,specialty,empty,49,
+C,hospital_units,@id,integer,0,1
+C,hospital_units,unitName,text,0,Emergency 1
+C,hospital_units,unitType,text,0,Emergency
+C,icd9_dictionary,@value,decimal,0,038.9
+C,icd9_dictionary,officialTitle,text,0,Unspecified septicemia
+C,icd9_dictionary,description,empty,40,
+C,icd9_dictionary,diseaseCategory,empty,40,
+C,patients,@id,integer,0,1
+C,patients,name/@first,text,0,GivenC0001
+C,patients,name/@last,text,0,PatientC0001
+C,patients,dateOfBirth,date,0,2000-09-13
+C,patients,gender,text,0,Female
+C,patients,healthInsuranceNumber,text,5,P2-C-00001
+C,patients,address,text,0,Synthetic address C-1
+C,patients,phoneNumber,text,55,555-0101
+C,patients,emergencyContactInfo,text,0,Synthetic contact 1
+C,patients,lifeStatus,text,0,Alive
+C,patients,dateOfDeath,timestamp,588,2026-03-06T11:00:00+09:00
+C,radiology_examinations,@id,integer,0,1
+C,radiology_examinations,source_examination_id,integer,0,1
+C,radiology_examinations,referringPhysicianId,integer,0,36
+C,radiology_examinations,technicianId,integer,0,45
+C,radiology_examinations,bodyArea,text,0,Chest
+C,radiology_examinations,imageLink,empty,88,
+C,radiology_reports,@id,integer,0,1
+C,radiology_reports,source_radiology_id,integer,0,1
+C,radiology_reports,radiologistId,integer,0,29
+C,radiology_reports,reportDatetime,timestamp,0,2026-01-06T09:40:00+09:00
+C,radiology_reports,findings,text,0,Synthetic imaging findings
+C,radiology_reports,impression,text,0,Synthetic impression
+C,surgical_procedures,@id,integer,0,1
+C,surgical_procedures,source_admission_id,integer,0,1
+C,surgical_procedures,surgeonId,integer,0,2
+C,surgical_procedures,procedureName,text,0,Coronary artery bypass grafting
+C,surgical_procedures,procedureDatetime,timestamp,0,2026-01-06T09:00:00+09:00
+C,surgical_procedures,operatingRoom,text,0,OR-1
+C,surgical_procedures,procedureNotes,text,0,Synthetic procedure note
+C,triage_assessments,@id,integer,0,1
+C,triage_assessments,source_admission_id,integer,0,1
+C,triage_assessments,nurseId,integer,0,48
+C,triage_assessments,assessmentDatetime,timestamp,0,2026-01-06T08:10:00+09:00
+C,triage_assessments,priorityLevel,text,0,Red
+C,triage_assessments,bloodPressure,text,0,120/80
+C,triage_assessments,heartRate,integer,0,72
+C,triage_assessments,respiratoryRate,integer,0,16
+C,triage_assessments,bodyTemperature,decimal,0,36.4
+C,triage_assessments,oxygenSaturation,decimal,0,98.0
+C,triage_assessments,painLevel,integer,0,0
+C,triage_assessments,reportedSymptoms,text,0,Synthetic triage presentation
+C,triage_assessments,knownAllergies,empty,931,
+C,triage_assessments,currentMedications,empty,931,
+C,unit_stays,@id,integer,0,1
+C,unit_stays,source_admission_id,integer,0,1
+C,unit_stays,unitId,integer,0,1
+C,unit_stays,responsiblePhysicianId,integer,0,26
+C,unit_stays,wardAndRoom,text,0,W1-01
+C,unit_stays,bedNumber,integer,0,1
+C,unit_stays,entryDatetime,timestamp,0,2026-01-06T08:00:00+09:00
+C,unit_stays,exitDatetime,timestamp,1,2026-01-06T10:00:00+09:00
+C,unit_stays,reasonForTransfer,text,932,Transfer to ICU
+D,admissions,admissionId,integer,0,1
+D,admissions,source_patient_id,integer,0,1
+D,admissions,admittingProfessionalId,integer,0,46
+D,admissions,admissionDatetime,text,0,1781474400
+D,admissions,dischargeDatetime,text,51,1782165600
+D,admissions,admissionType,text,0,Emergency
+D,admissions,admissionSource,text,0,Emergency Department
+D,admissions,reasonForAdmission,text,0,Synthetic encounter
+D,admissions,currentCondition,empty,1040,
+D,admissions,insuranceInfo,empty,1040,
+D,admissions,admissionStatus,text,0,Discharged
+D,clinical_notes,noteId,integer,0,1
+D,clinical_notes,source_admission_id,integer,0,1
+D,clinical_notes,authorId,integer,0,26
+D,clinical_notes,noteType,text,0,Discharge Summary
+D,clinical_notes,noteDatetime,text,0,1782165600
+D,clinical_notes,noteContents,text,4,Recovery documented in synthetic summary
+D,diagnoses,diagnosisId,integer,0,1
+D,diagnoses,source_patient_id,integer,0,1
+D,diagnoses,source_admission_id,integer,0,1
+D,diagnoses,icd9Code,decimal,0,535.50
+D,diagnoses,diagnosingPhysicianId,integer,0,11
+D,diagnoses,diagnosisDatetime,text,0,15/06/2026 9:00 AM
+D,diagnoses,diagnosisType,text,0,Primary
+D,diagnostic_examinations,examinationId,integer,0,1
+D,diagnostic_examinations,source_order_id,integer,0,1
+D,diagnostic_examinations,performedById,integer,0,5
+D,diagnostic_examinations,examinationType,text,0,Chest X-Ray
+D,diagnostic_examinations,examinationDatetime,text,0,15/06/2026 8:40 AM
+D,diagnostic_examinations,examinationStatus,text,0,Completed
+D,diagnostic_examinations,resultSummary,text,0,Synthetic result
+D,diagnostic_orders,orderId,integer,0,1
+D,diagnostic_orders,source_patient_id,integer,0,1
+D,diagnostic_orders,source_admission_id,integer,0,1
+D,diagnostic_orders,orderingPhysicianId,integer,0,6
+D,diagnostic_orders,orderDatetime,text,0,1781475600
+D,diagnostic_orders,requestedExamination,text,0,Chest X-Ray
+D,diagnostic_orders,clinicalReason,text,0,Synthetic diagnostic workup
+D,diagnostic_orders,priority,text,0,STAT
+D,diagnostic_orders,orderStatus,text,0,Completed
+D,discharge_records,dischargeId,integer,0,1
+D,discharge_records,source_admission_id,integer,0,1
+D,discharge_records,responsiblePhysicianId,integer,0,36
+D,discharge_records,dischargeDestination,text,0,Home
+D,discharge_records,dischargeCondition,text,0,Improved
+D,discharge_records,prescribedMedications,empty,979,
+D,discharge_records,followUpInstructions,text,12,Synthetic follow-up advice
+D,discharge_records,followUpAppointmentDatetime,empty,979,
+D,healthcare_professionals,professionalId,integer,0,1
+D,healthcare_professionals,firstName,text,0,StaffD001
+D,healthcare_professionals,lastName,text,0,ProviderD001
+D,healthcare_professionals,role,text,0,Physician
+D,healthcare_professionals,specialty,empty,52,
+D,hospital_units,unitId,integer,0,1
+D,hospital_units,unitName,text,0,Emergency 1
+D,hospital_units,unitType,text,0,Emergency
+D,icd9_dictionary,icd9Code,decimal,0,038.9
+D,icd9_dictionary,officialTitle,text,0,Unspecified septicemia
+D,icd9_dictionary,description,empty,40,
+D,icd9_dictionary,diseaseCategory,empty,40,
+D,patients,patientId,integer,0,1
+D,patients,firstName,text,0,GivenD0001
+D,patients,lastName,text,0,PatientD0001
+D,patients,dateOfBirth,date,0,08/03/1946
+D,patients,gender,text,0,Female
+D,patients,healthInsuranceNumber,text,5,P2-D-00001
+D,patients,address,text,0,Synthetic address D-1
+D,patients,phoneNumber,text,58,555-0101
+D,patients,emergencyContactInfo,text,0,Synthetic contact 1
+D,patients,lifeStatus,text,0,Alive
+D,patients,dateOfDeath,text,618,24/09/2026 3:00 AM
+D,radiology_examinations,radiologyId,integer,0,1
+D,radiology_examinations,source_examination_id,integer,0,1
+D,radiology_examinations,referringPhysicianId,integer,0,6
+D,radiology_examinations,technicianId,integer,0,5
+D,radiology_examinations,bodyArea,text,0,Chest
+D,radiology_examinations,imageLink,empty,93,
+D,radiology_reports,reportId,integer,0,1
+D,radiology_reports,source_radiology_id,integer,0,1
+D,radiology_reports,radiologistId,integer,0,4
+D,radiology_reports,reportDatetime,text,0,1781480400
+D,radiology_reports,findings,text,0,Synthetic imaging findings
+D,radiology_reports,impression,text,0,Synthetic impression
+D,surgical_procedures,procedureId,integer,0,1
+D,surgical_procedures,source_admission_id,integer,0,1
+D,surgical_procedures,surgeonId,integer,0,52
+D,surgical_procedures,procedureName,text,0,Coronary artery bypass grafting
+D,surgical_procedures,procedureDatetime,text,0,15/06/2026 9:00 AM
+D,surgical_procedures,operatingRoom,text,0,OR-1
+D,surgical_procedures,procedureNotes,text,0,Synthetic procedure note
+D,triage_assessments,triageId,integer,0,1
+D,triage_assessments,source_admission_id,integer,0,1
+D,triage_assessments,nurseId,integer,0,48
+D,triage_assessments,assessmentDatetime,text,0,1781475000
+D,triage_assessments,priorityLevel,integer,0,1
+D,triage_assessments,bloodPressure,text,0,120/80
+D,triage_assessments,heartRate,integer,0,72
+D,triage_assessments,respiratoryRate,integer,0,16
+D,triage_assessments,bodyTemperature,decimal,0,36.4
+D,triage_assessments,oxygenSaturation,decimal,0,98.0
+D,triage_assessments,painLevel,integer,0,0
+D,triage_assessments,reportedSymptoms,text,0,Synthetic triage presentation
+D,triage_assessments,knownAllergies,empty,979,
+D,triage_assessments,currentMedications,empty,979,
+D,unit_stays,unitStayId,integer,0,1
+D,unit_stays,source_admission_id,integer,0,1
+D,unit_stays,unitId,integer,0,1
+D,unit_stays,responsiblePhysicianId,integer,0,21
+D,unit_stays,wardAndRoom,text,0,W1-01
+D,unit_stays,bedNumber,integer,0,1
+D,unit_stays,entryDatetime,text,0,1781474400
+D,unit_stays,exitDatetime,text,1,1781481600
+D,unit_stays,reasonForTransfer,text,980,Transfer to ICU
